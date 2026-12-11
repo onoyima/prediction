@@ -264,14 +264,19 @@ def tier_report(p: pd.DataFrame, only_selected: bool = True, markets: list[str] 
 
 
 def paper_betting(p: pd.DataFrame, min_ev: float = 0.03, stake: float = 1.0) -> dict:
-    """Flat-stake simulation on selected predictions with decision-book odds and EV >= min_ev."""
+    """Flat-stake simulation on selected predictions with decision-book odds and EV >= min_ev.
+
+    Also reports closing-line value (CLV): the bet's expected value judged by the
+    margin-free closing price. Positive average CLV is the earliest reliable sign of
+    a genuine edge; profit over a few hundred bets is mostly noise.
+    """
     bets = p[(p["decision"] == "selected") & p["decision_odds"].notna() & (p["ev"] >= min_ev)]
     if bets.empty:
         return {"bets": 0}
     pnl = np.where(bets["outcome"].astype(bool), stake * (bets["decision_odds"] - 1), -stake)
     curve = np.cumsum(pnl)
     drawdown = float(np.max(np.maximum.accumulate(np.concatenate([[0], curve]))[1:] - curve))
-    return {
+    res = {
         "bets": int(len(bets)),
         "hit_rate": float(bets["outcome"].astype(bool).mean()),
         "mean_odds": float(bets["decision_odds"].mean()),
@@ -279,6 +284,17 @@ def paper_betting(p: pd.DataFrame, min_ev: float = 0.03, stake: float = 1.0) -> 
         "roi": float(pnl.sum() / (stake * len(bets))),
         "max_drawdown_units": drawdown,
     }
+    closing = bets["benchmark_source"].astype(str).str.endswith("/closing") & bets["benchmark_probability"].notna()
+    if closing.any():
+        clv = bets.loc[closing, "decision_odds"] * bets.loc[closing, "benchmark_probability"] - 1
+        res["clv_bets"] = int(closing.sum())
+        res["mean_clv"] = float(clv.mean())
+        res["share_beating_close"] = float((clv > 0).mean())
+    by_market = {}
+    for key, g in bets.assign(pnl=pnl).groupby(bets["market"] + ":" + bets["selection"]):
+        by_market[key] = {"bets": int(len(g)), "roi": float(g["pnl"].sum() / (stake * len(g)))}
+    res["by_market"] = by_market
+    return res
 
 
 def tier_report_by_market(p: pd.DataFrame, tier: str = "A", only_selected: bool = True) -> pd.DataFrame:
