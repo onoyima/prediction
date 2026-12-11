@@ -1,0 +1,6 @@
+tourney_id,tourney_name,surface,draw_size,tourney_level,tourney_date,match_num,winner_id,winner_seed,winner_entry,winner_name,winner_hand,winner_ht,winner_ioc,winner_age,loser_id,loser_seed,loser_entry,loser_name,loser_hand,loser_ht,loser_ioc,loser_age,score,best_of,round,minutes,w_ace,w_df,w_svpt,w_1stIn,w_1stWon,w_2ndWon,w_SvGms,w_bpSaved,w_bpFaced,l_ace,l_df,l_svpt,l_1stIn,l_1stWon,l_2ndWon,l_SvGms,l_bpSaved,l_bpFaced,winner_rank,winner_rank_points,loser_rank,loser_rank_points
+2023-580,Australian Open,Hard,128,G,20230116,100,104925,4,,Novak Djokovic,R,188,SRB,35.6,126203,,,Tommy Paul,R,185,USA,25.8,7-5 6-1 6-2,5,SF,163,,,,,,,,,,,,,,,,,,,5,6820,35,1265
+2023-580,Australian Open,Hard,128,G,20230116,101,100644,3,,Stefanos Tsitsipas,R,193,GRE,24.4,106421,,,Karen Khachanov,R,198,RUS,26.7,7-6(2) 6-4 6-7(6) 6-3,5,SF,198,,,,,,,,,,,,,,,,,,,4,6195,20,1945
+2023-580,Australian Open,Hard,128,G,20230116,102,104925,4,,Novak Djokovic,R,188,SRB,35.6,100644,3,,Stefanos Tsitsipas,R,193,GRE,24.4,6-3 7-6(4) 7-6(5),5,F,177,,,,,,,,,,,,,,,,,,,5,6820,4,6195
+2023-0301,Auckland,Hard,28,A,20230109,1,200000,,,Player A,R,,,,200001,,,Player B,R,,,,6-4 2-1 RET,3,R32,60,,,,,,,,,,,,,,,,,,,50,800,60,700
+2023-0301,Auckland,Hard,28,A,20230109,2,200002,,,Player C,R,,,,200003,,,Player D,R,,,,W/O,3,R32,0,,,,,,,,,,,,,,,,,,,70,600,80,500
